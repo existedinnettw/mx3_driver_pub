@@ -50,6 +50,13 @@ sudo cp firmware/* /lib/firmware/
 
 Now you should be able to load the driver with `sudo insmod memx_cascade_plus_pcie.ko`.
 
+#### With conan
+
+```bash
+echo -e "[replace_requires]\nlinux-kbuild-tree/*: linux-kbuild-tree/6.8.0" > override.profile
+conan build . --build=missing -pr default -pr override.profile -o 'linux-kbuild-tree/*:defconfig=defconfig'
+```
+
 ### Firmware Tools
 
 The firmware update tools shouldn't require external dependencies other than a typical gcc toolchain. For each, simply `cd` to their folder and run:
